@@ -6,7 +6,7 @@ Uma skill é um pacote de instruções e referências que o assistente consulta 
 
 ## Skills
 
-- **[Lira](lira/README.md)**: acessibilidade, autonomia, inclusão e qualidade para pessoas com deficiência, pessoas neurodivergentes e equipes que planejam, projetam, desenvolvem e mantêm produtos e serviços. Versão 2.2.0. [Instruções da skill](lira/SKILL.md).
+- **[Lira](lira/README.md)**: acessibilidade, autonomia, inclusão e qualidade para pessoas com deficiência, pessoas neurodivergentes e equipes que planejam, projetam, desenvolvem e mantêm produtos e serviços. Versão 2.3.0. [Instruções da skill](lira/SKILL.md).
 
 ### Lira
 
@@ -40,7 +40,7 @@ Instalação resumida da Lira no Claude Code: copie a pasta `lira/` para `~/.cla
 - `SECURITY.md`: relato responsável de vulnerabilidades.
 - `SUPPORT.md`: suporte e dúvidas gerais.
 - `CITATION.cff`: metadados para citação acadêmica.
-- `lira/`: skill Lira, com `SKILL.md`, `README.md`, `LICENSE`, `references/`, `reports/` e `evals/`.
+- `lira/`: skill Lira, com `SKILL.md`, `README.md`, `LICENSE`, `modules/`, `references/`, `reports/` e `evals/`.
 
 Novas skills e módulos entram conforme forem implementados e documentados. Componentes e materiais de terceiros mantêm suas próprias licenças e condições de uso.
 

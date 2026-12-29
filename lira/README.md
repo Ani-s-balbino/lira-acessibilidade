@@ -1,8 +1,8 @@
 # Lira: acessibilidade, autonomia e qualidade inclusiva
 
-**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 2.2.0 (19/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
+**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 2.3.0 (29/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
 
-A Lira é uma skill para assistentes de IA, pensada primeiro para o Claude Code. Ela apoia pessoas com deficiência, pessoas neurodivergentes e quem planeja, projeta, escreve, desenvolve, testa ou mantém produtos, serviços, conteúdos e ambientes. Também busca dar continuidade ao trabalho sem exigir que a pessoa repita preferências e decisões a cada conversa.
+A Lira é uma skill para assistentes de IA, compatível com Codex e Claude Code. Ela apoia pessoas com deficiência, pessoas neurodivergentes e quem planeja, projeta, escreve, desenvolve, testa ou mantém produtos, serviços, conteúdos e ambientes. Também busca dar continuidade ao trabalho sem exigir que a pessoa repita preferências e decisões a cada conversa.
 
 Seu princípio central é **autonomia sem empobrecimento da informação**. A Lira preserva conteúdo, funcionalidades e profundidade e procura remover barreiras com estrutura semântica, alternativas equivalentes, interação previsível, tecnologias assistivas e evidências de qualidade.
 
@@ -70,79 +70,45 @@ A ativação e a desativação valem dentro da conversa. A Lira pergunta apenas 
 - `LICENSE`: licença GPL-3.0 que acompanha a skill quando a pasta é copiada separadamente.
 - `references/`: biblioteca de consulta aberta sob demanda. Inclui índice geral, referências internacionais de padrões e código, design systems, conteúdo, voz e tom, ferramentas, artigos e comunidades, além dos guias técnicos da série 2.0.
 - `reports/`: histórico, auditoria, pesquisa, matriz de lacunas, diagnóstico de ferramentas e resultados de avaliações. Relatórios antigos são registros históricos, não garantias de aprovação da versão atual.
-- `evals/`: 17 cenários com 87 critérios no formato de pastas do Skill Creator, além de cenários adicionais de validação de roteamento e uso de referências.
+- `evals/`: 22 cenários com 112 critérios no formato de pastas do Skill Creator, além de cenários adicionais de validação de roteamento e uso de referências.
 
-Os módulos especializados citados em `SKILL.md` são modos de trabalho e uma arquitetura planejada. Não são subagentes ou plugins instaláveis independentes neste pacote.
+- `modules/` reúne 12 módulos temáticos. Os números das seções originais foram preservados para facilitar a consulta.
 
 ## Instalação
 
-A skill precisa ficar em uma pasta chamada `lira`, com `SKILL.md` e as pastas `references`, `reports` e `evals` dentro. Preserve os caminhos relativos, pois o `SKILL.md` consulta arquivos de `references/`.
+### Skill independente no Codex ou Claude Code
 
-### Claude Code, para todos os projetos (PowerShell)
-
-Execute os comandos um de cada vez:
+Com Git e PowerShell, escolha um diretório livre para baixar o projeto. Se já tiver uma cópia, confira a versão e preserve personalizações antes de atualizar.
 
 ```powershell
-$destino = Join-Path $HOME ".claude\skills\lira"
+git clone https://github.com/Ani-s-balbino/skills.git
 ```
+
+Para Codex, defina o destino pessoal.
 
 ```powershell
-$temp = Join-Path $env:TEMP "ani-skills"
+$destino = Join-Path $HOME '.agents/skills/lira'
 ```
+
+Para Claude Code, use este destino em vez do anterior.
 
 ```powershell
-if (Test-Path $temp) { Remove-Item $temp -Recurse -Force }
+$destino = Join-Path $HOME '.claude/skills/lira'
 ```
+
+Confira se a Lira já existe, inclusive em `~/.codex/skills/lira`. Para uma instalação nova, copie a pasta completa.
 
 ```powershell
-git clone --depth 1 https://github.com/Ani-s-balbino/skills.git $temp
+if (Test-Path $destino) { throw 'Já existe uma Lira nesse destino.' }
+New-Item -ItemType Directory -Force (Split-Path $destino) | Out-Null
+Copy-Item -LiteralPath ./skills/lira -Destination $destino -Recurse
 ```
 
-```powershell
-New-Item -ItemType Directory -Force $destino | Out-Null
-```
+Sem Git, [baixe o arquivo ZIP](https://github.com/Ani-s-balbino/skills/archive/refs/heads/main.zip), extraia e copie a pasta interna `lira` para o destino escolhido. Em outros agentes com suporte a Agent Skills, preserve a estrutura de pastas e siga o procedimento do agente.
 
-```powershell
-Copy-Item -Recurse -Force (Join-Path $temp "lira\*") $destino
-```
+### Como verificar
 
-```powershell
-Test-Path (Join-Path $destino "SKILL.md")
-```
-
-O último comando deve responder `True`. O asterisco em `lira\*` copia o conteúdo da skill, sem criar uma pasta `lira\lira`. Antes de atualizar, faça uma cópia local se tiver personalizado arquivos. A cópia sobrescreve arquivos de mesmo nome, mas não remove arquivos que existam apenas na versão antiga.
-
-### Claude Code, para um único projeto
-
-Copie o conteúdo da pasta `lira/` para `.claude/skills/lira/` dentro do projeto.
-
-### Sem Git: baixar o ZIP
-
-1. Abra o [repositório de skills](https://github.com/Ani-s-balbino/skills) e escolha **Code > Download ZIP**.
-2. Extraia o arquivo. A pasta `skills-main/lira/` contém `SKILL.md`, `references/`, `reports/`, `evals/`, `README.md` e `LICENSE`.
-3. Copie o conteúdo de `lira/` para `C:\Users\<seu-usuario>\.claude\skills\lira\`.
-
-### Outras plataformas
-
-Use o mecanismo de instalação de skills da plataforma. Não presuma que formato, caminho ou carregamento de referências sejam iguais entre agentes. Confirme que o agente lê o `SKILL.md` e os arquivos relativos de `references/`.
-
-### Conferir a instalação
-
-Abra uma nova sessão e digite `lira status`. Se a skill não responder, confirme que o caminho é exatamente `.claude\skills\lira\SKILL.md` e reinicie o Claude Code. Para testar a leitura dos arquivos, peça ao agente que:
-
-1. explique a finalidade da Lira com base em `SKILL.md`;
-2. localize uma referência em `references/README.md` e abra o arquivo indicado;
-3. informe quais arquivos consultou e o que não verificou.
-
-Isso testa leitura e roteamento, mas não comprova a qualidade de todas as recomendações nem a acessibilidade do ambiente.
-
-### Remover
-
-Apague a pasta `C:\Users\<seu-usuario>\.claude\skills\lira\`.
-
-## Tamanho e custo de contexto
-
-O `SKILL.md` da versão 2.2.0 tem aproximadamente 90 KB. Isso pode consumir contexto sempre que a skill é carregada. As referências ficam em arquivos separados para serem consultadas apenas quando a tarefa pedir. Em plataformas com janela de contexto menor, considere esse custo antes de ativar a skill em todas as conversas.
+Em uma conversa nova, peça “Lira, consulte o módulo de QA e indique como testar o foco ao fechar uma janela de diálogo”. Confira se a resposta identifica o arquivo `modules/qa.md`, descreve a verificação de foco e distingue um roteiro de um teste executado. Para desativar uma instalação manual, mova a pasta da skill para fora do diretório de descoberta e abra outra conversa.
 
 ## Referências e atualização
 
@@ -158,7 +124,7 @@ Avaliação automatizada ou leitura de arquivos não substitui testes manuais co
 
 ## Como contribuir
 
-Leia o [guia de contribuição](../CONTRIBUTING.md). Explique a barreira que deseja resolver, cite fonte primária com endereço, versão e data de consulta, informe o que foi testado e o que não foi e não envie dados pessoais, diagnósticos, credenciais ou tokens.
+Leia o [guia de contribuição](https://github.com/Ani-s-balbino/skills/blob/main/CONTRIBUTING.md). Explique a barreira que deseja resolver, cite fonte primária com endereço, versão e data de consulta, informe o que foi testado e o que não foi e não envie dados pessoais, diagnósticos, credenciais ou tokens.
 
 ## Licença
 
@@ -166,7 +132,7 @@ A Lira é distribuída sob a [GNU General Public License v3.0](LICENSE) (GPL-3.0
 
 ## Links
 
-- [Repositório de skills](../README.md)
+- [Repositório de skills](https://github.com/Ani-s-balbino/skills)
 - [Instruções da skill](SKILL.md)
 - [Índice de referências](references/README.md)
 - [Histórico](reports/changelog.md)

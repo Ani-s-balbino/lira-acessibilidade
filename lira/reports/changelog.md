@@ -1,5 +1,11 @@
 # Changelog da Lira
 
+## 2.3.0 (29/12/2026)
+
+- Extração de 12 módulos de consulta sob demanda, preservando a seção 16.7 e a biblioteca anterior.
+- Correção dos links externos à pasta da skill, instruções de instalação sem exclusão prévia e inclusão do Codex.
+- Cinco cenários adicionais para privacidade, surdocegueira, diagnóstico e limites de evidência. A revisão desta data cobre instalação e estrutura. A revisão geral das fontes continua datada de 19/12/2026.
+
 ## 2.2.0 — 19/12/2026
 
 - Ampliado o catálogo internacional de padrões, componentes e bibliotecas de código acessível, incluindo React Aria, Radix Primitives e Material Design 3 com Jetpack Compose.

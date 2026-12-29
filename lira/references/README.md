@@ -1,7 +1,7 @@
 # Biblioteca de referências da Lira
 
-**Pacote:** Lira 2.2.0  
-**Idioma de trabalho:** português brasileiro  
+**Pacote:** Lira 2.3.0
+**Idioma de trabalho:** português brasileiro
 **Pesquisa e verificação de links:** 19/12/2026
 
 Esta biblioteca complementa `../SKILL.md`. Ela reúne documentação técnica, exemplos, sistemas de design, ferramentas, artigos e guias editoriais nacionais e internacionais. Não é uma coleção de normas jurídicas e não declara que os produtos citados são integralmente acessíveis.

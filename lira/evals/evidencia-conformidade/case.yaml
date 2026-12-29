@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: evidencia-conformidade
+expected_outcome: |
+  Redige um parecer fiel ao alcance da captura e informa quais verificações continuam pendentes.
