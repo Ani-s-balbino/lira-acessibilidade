@@ -44,7 +44,7 @@ for file in copies:
         target.write_bytes(content)
     if not target.exists() or target.read_bytes().replace(b"\r\n", b"\n") != content:
         raise SystemExit(f"Atualize o pacote do diretório. Diferença em {target.name}")
-own = {Path("README.md"), Path(".claude-plugin/plugin.json")}
+own = {Path("README.md"), Path("INFORMACOES.md"), Path(".claude-plugin/plugin.json")}
 expected = {path.relative_to(plugin) for path in copies} | own
 extra = {p.relative_to(directory) for p in directory.rglob("*") if p.is_file()} - expected
 if extra:
