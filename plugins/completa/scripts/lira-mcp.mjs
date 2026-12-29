@@ -2,7 +2,7 @@
 import { createInterface } from 'node:readline';
 
 // MCP stdio. Cada linha é uma mensagem JSON-RPC. Nenhum dado é persistido.
-const info = { name: 'lira-acessibilidade', version: '3.1.0' };
+const info = { name: 'lira-acessibilidade', version: '3.1.1' };
 const modern = '2026-07-28';
 const legacy = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const versions = [modern, ...legacy];

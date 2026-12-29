@@ -1,4 +1,4 @@
-# Lira Acessibilidade | Completa 3.1.0
+# Lira Acessibilidade | Completa 3.1.1
 
 A Lira ajuda a investigar barreiras, preparar testes e comunicar resultados. Você pode começar com uma pergunta como “O foco saiu da caixa de diálogo. Como reproduzo isso e o que falta testar com leitor de tela?”.
 

@@ -74,7 +74,7 @@ def check(version):
     version_tuple(version)
     for path in MANIFESTS:
         obj = json.loads(read(path))
-        expected = "io.github.ani-s-balbino/" + NAME if path.name == "server.json" else NAME
+        expected = "io.github.Ani-s-balbino/" + NAME if path.name == "server.json" else NAME
         require((obj["name"], obj["version"]) == (expected, version), f"Confira {path}")
     npm = json.loads(read(ROOT / "mcp/package.json"))
     registry = json.loads(read(ROOT / "mcp/server.json"))

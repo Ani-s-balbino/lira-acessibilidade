@@ -1,6 +1,6 @@
 # Biblioteca de referências da Lira
 
-**Pacote:** Lira 3.1.0
+**Pacote:** Lira 3.1.1
 **Idioma de trabalho:** português brasileiro
 **Pesquisa e verificação de links:** 19/12/2026
 

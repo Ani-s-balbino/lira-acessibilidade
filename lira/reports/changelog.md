@@ -1,5 +1,9 @@
 # Changelog da Lira
 
+## 3.1.1 (29/12/2026)
+
+- Corrige a inicial maiúscula no identificador io.github.Ani-s-balbino para a validação de autoria do npm pelo MCP Registry. Adiciona teste de regressão para a grafia da conta.
+
 ## 3.1.0 (29/12/2026)
 
 - Lira Acessibilidade em repositório próprio, com catálogo separado da coleção anterior.

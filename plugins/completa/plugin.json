@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lira-acessibilidade",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Acessibilidade, autonomia e QA com roteiros de teste, revisão de evidências e relatórios HTML.",
   "author": {
     "name": "Anicler Santana Balbino"

@@ -1,6 +1,6 @@
 # Lira Acessibilidade
 
-**Versão 3.1.0** · [Baixar a release mais recente](https://github.com/Ani-s-balbino/lira-acessibilidade/releases/latest) · [Manual da Lira](lira/README.md)
+**Versão 3.1.1** · [Baixar a release mais recente](https://github.com/Ani-s-balbino/lira-acessibilidade/releases/latest) · [Manual da Lira](lira/README.md)
 
 A Lira ajuda a investigar barreiras, preparar testes e comunicar o que foi observado. Você pode começar com uma pergunta como “Uso teclado e o foco desaparece ao fechar o diálogo. Como registro esse problema e confiro a correção?”.
 

@@ -28,6 +28,14 @@ class Plugin(unittest.TestCase):
             self.assertEqual(config["args"], [prefix + "scripts/lira-mcp.mjs"])
             self.assertTrue((PLUGIN / "scripts/lira-mcp.mjs").is_file())
 
+    def test_namespace_mcp(self):
+        server = load(ROOT / "mcp/server.json")
+        npm = load(ROOT / "mcp/package.json")
+        owner = server["repository"]["url"].split("/")[3]
+        self.assertEqual(owner, "Ani-s-balbino")
+        self.assertEqual(server["name"], f"io.github.{owner}/{npm['name']}")
+        self.assertEqual(npm["mcpName"], server["name"])
+
     def test_profiles(self):
         skills = list((PLUGIN / "skills").glob("*/SKILL.md"))
         agents = list((PLUGIN / "agents").glob("*.md"))
