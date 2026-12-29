@@ -29,3 +29,24 @@ extra = {p.relative_to(dest) for p in dest.rglob("*") if p.is_file()} - expected
 if extra:
     raise SystemExit(f"Confira arquivos extras no pacote {extra}")
 print(f"{len(paths)} arquivos conferidos.")
+
+# Pacote para o diretório da Anthropic: mesmos textos, sem servidor MCP nem scripts.
+plugin = root / "plugins/lira"
+directory = root / "plugins/lira-acessibilidade"
+copies = [plugin / "LICENSE"]
+for folder in ("skills", "agents", "assets"):
+    copies.extend(path for path in (plugin / folder).rglob("*") if path.is_file())
+for file in copies:
+    target = directory / file.relative_to(plugin)
+    content = file.read_bytes().replace(b"\r\n", b"\n")
+    if not args.check:
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_bytes(content)
+    if not target.exists() or target.read_bytes().replace(b"\r\n", b"\n") != content:
+        raise SystemExit(f"Atualize o pacote do diretório. Diferença em {target.name}")
+own = {Path("README.md"), Path(".claude-plugin/plugin.json")}
+expected = {path.relative_to(plugin) for path in copies} | own
+extra = {p.relative_to(directory) for p in directory.rglob("*") if p.is_file()} - expected
+if extra:
+    raise SystemExit(f"Confira arquivos extras no pacote do diretório {extra}")
+print(f"{len(copies)} arquivos conferidos no pacote do diretório.")

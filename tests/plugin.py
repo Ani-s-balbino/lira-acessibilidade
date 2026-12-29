@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/lira"
+DIRETORIO = ROOT / "plugins/lira-acessibilidade"
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -38,6 +39,20 @@ class Plugin(unittest.TestCase):
             self.assertIn(name, main)
             if file in agents:
                 self.assertIn("tools: Read, Grep, Glob", file.read_text(encoding="utf-8"))
+
+    def test_pacote_do_diretorio(self):
+        manifest = load(DIRETORIO / ".claude-plugin/plugin.json")
+        self.assertEqual(manifest["name"], "lira-acessibilidade")
+        self.assertEqual(manifest["version"], "3.0.0")
+        for nome in [".mcp.json", "mcp.json", "plugin.json", ".codex-plugin", "scripts"]:
+            self.assertFalse((DIRETORIO / nome).exists(), nome)
+        self.assertNotIn("mcpServers", manifest)
+        for pasta in ["skills", "agents", "assets"]:
+            origem = {p.relative_to(PLUGIN): p.read_bytes() for p in (PLUGIN / pasta).rglob("*") if p.is_file()}
+            copia = {p.relative_to(DIRETORIO): p.read_bytes() for p in (DIRETORIO / pasta).rglob("*") if p.is_file()}
+            self.assertEqual(copia.keys(), origem.keys(), pasta)
+            for nome in origem:
+                self.assertEqual(copia[nome].replace(b"\r\n", b"\n"), origem[nome].replace(b"\r\n", b"\n"), nome)
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@
 
 ## 3.0.0 (29/12/2026)
 
+- Pacote `plugins/lira-acessibilidade` para o diretório da Anthropic, sem servidor MCP nem scripts, gerado por `tools/sync.py`.
 - Distribuição por catálogo no Codex e Claude Code, com manifesto portátil e instalação independente preservada.
 - Quatro skills especializadas, dois perfis de subagente e servidor MCP local para revisão de casos e geração de HTML.
 - Guia interativo, cenários de integração e testes de pacote, protocolo e interface. A revisão geral das referências normativas continua datada de 19/12/2026.
