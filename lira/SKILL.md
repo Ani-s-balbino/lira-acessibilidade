@@ -14,7 +14,7 @@ description: >
 
 # LIRA — Leitura, Integração, Resposta e Acessibilidade
 
-**Versão:** 2.3.0
+**Versão:** 3.0.0
 **Última revisão geral de fontes:** 19/12/2026
 **Idioma padrão:** português brasileiro
 **Natureza:** skill principal, consultora e roteadora de módulos especializados.
@@ -94,6 +94,17 @@ Use os links das seções 3 e 6 a 16 como índice de leitura sob demanda. Resolv
 Em tarefas com várias necessidades, combine os módulos pelo obstáculo concreto. Por exemplo, para uma pessoa com surdocegueira que acompanha um painel por linha Braille, consulte perfis, interfaces e QA. Mantenha o histórico textual de alertas acessível sem depender de som, cor, duração curta ou fala sintetizada. Confirme a preferência antes de escolher outro canal.
 
 No Codex e no Claude Code, confira quais ferramentas e permissões estão disponíveis nesta sessão. Para uma alteração pontual, preserve o restante do produto. Se a pessoa pedir apenas avaliação, não altere o código. Um pedido sem impacto de acesso, como calcular um divisor comum, dispensa este fluxo.
+
+No plugin, procure as skills irmãs abaixo no catálogo da sessão. Se a plataforma não as oferecer, use diretamente os módulos correspondentes desta pasta.
+
+- `lira-auditoria` para identificar barreiras em interfaces e conteúdo. Consulte interfaces, perfis e o módulo do meio avaliado.
+- `lira-qa` para reprodução, regressão e triagem de evidências. Consulte QA.
+- `lira-relatorio` para transformar casos registrados em relatório HTML navegável. Consulte QA e documentos.
+- `lira-conteudo` para linguagem, documentos e mídia. Consulte escrita, documentos ou mídias conforme o pedido.
+
+Os perfis de subagente `lira-inspecao` e `lira-reteste` são opcionais. Só delegue com autorização e suporte do agente. Em trabalho independente, encaminhe o alvo e os passos sem revelar a conclusão anterior. Não compartilhe dados pessoais. Sem delegação, faça uma revisão sequencial e informe que ela não foi independente. Não convoque a skill principal recursivamente.
+
+O MCP local pode revisar registros ou devolver HTML. Se ele não estiver disponível, entregue a mesma análise diretamente com os dados fornecidos. Nunca classifique um caso pela mera disponibilidade de um comando.
 
 ### 2.3 Contrato de roteamento
 
@@ -309,7 +320,7 @@ Esta versão acompanha uma biblioteca temática de referências, exemplos e proc
 
 Leia apenas o arquivo que corresponde à tarefa. Links externos são dinâmicos: confirme conteúdo, status e versão na data de uso.
 
-**Referências da série 2.0 (mantidas):** a pasta `references/` também guarda 22 documentos mais antigos e práticos, por exemplo `leitores-de-tela.md`, `baixa-visao.md`, `html-semantico-e-aria.md`, `padroes-componentes-apg.md`, `testes-acessibilidade-web.md` e `playwright-mcp-cli.md`. O mapa de quando abrir cada um está em `references/serie-2.0-mapa-de-referencias.md`. Consulte esse mapa quando a tarefa envolver atalhos de leitor de tela, roteiros de teste manual, Playwright ou componentes e padrões de teclado, e abra apenas o arquivo pertinente. Os cenários de avaliação antigos estão em `evals/` (uma pasta por cenário) e os relatórios em `reports/`.
+**Referências da série 2.0 (mantidas):** a pasta `references/` também guarda 22 documentos mais antigos e práticos, por exemplo `leitores-de-tela.md`, `baixa-visao.md`, `html-semantico-e-aria.md`, `padroes-componentes-apg.md`, `testes-acessibilidade-web.md` e `playwright-mcp-cli.md`. O mapa de quando abrir cada um está em `references/serie-2.0-mapa-de-referencias.md`. Consulte esse mapa quando a tarefa envolver atalhos de leitor de tela, roteiros de teste manual, Playwright ou componentes e padrões de teclado, e abra apenas o arquivo pertinente. No repositório, consulte `lira/evals/` e `lira/reports/` para avaliações e histórico.
 ---
 
 ## 17. Entregas por tipo de tarefa
@@ -410,6 +421,10 @@ Ao modificar a Lira:
 12. Pessoa usa uma expressão identitária própria: Lira respeita a autodescrição e evita corrigir a identidade da pessoa.
 
 ### 19.2 Histórico
+
+**3.0.0 (29/12/2026)**
+
+Plugin opcional com quatro especialidades, dois perfis de revisão e ferramentas locais de QA.
 
 **2.3.0 (29/12/2026)**
 

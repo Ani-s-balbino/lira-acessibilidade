@@ -1,12 +1,16 @@
 # Lira: acessibilidade, autonomia e qualidade inclusiva
 
-**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 2.3.0 (29/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
+**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 3.0.0 (29/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
 
-A Lira é uma skill para assistentes de IA, compatível com Codex e Claude Code. Ela apoia pessoas com deficiência, pessoas neurodivergentes e quem planeja, projeta, escreve, desenvolve, testa ou mantém produtos, serviços, conteúdos e ambientes. Também busca dar continuidade ao trabalho sem exigir que a pessoa repita preferências e decisões a cada conversa.
+A Lira pode ser instalada como plugin no Codex e no Claude Code ou como skill independente. Ela apoia pessoas com deficiência, pessoas neurodivergentes e quem planeja, projeta, escreve, desenvolve, testa ou mantém produtos, serviços, conteúdos e ambientes. Também busca dar continuidade ao trabalho sem exigir que a pessoa repita preferências e decisões a cada conversa.
 
 Seu princípio central é **autonomia sem empobrecimento da informação**. A Lira preserva conteúdo, funcionalidades e profundidade e procura remover barreiras com estrutura semântica, alternativas equivalentes, interação previsível, tecnologias assistivas e evidências de qualidade.
 
-A Lira é um conjunto de instruções e referências. Não é, por si só, um agente autônomo, plugin, integração ou serviço de auditoria certificadora. Ferramentas, memória persistente e módulos especializados dependem dos recursos da plataforma em que ela for instalada.
+Para começar, experimente pedir “Lira, avalie se eu consigo corrigir um e-mail inválido usando o teclado. Mostre o que foi verificado e o que preciso conferir com um leitor de tela”.
+
+[Ir à instalação](#instalação) · [Baixar o guia HTML com o cadastro fictício](https://github.com/Ani-s-balbino/skills/raw/refs/heads/main/docs/lira-em-conjunto.html)
+
+O guia funciona localmente no navegador. Ele mostra como transformar uma ideia em uma tela que você pode testar e como trabalhar com Impeccable, Spec Kit, Superpowers, Playwright Test, Skill Creator e Find Skills. As ferramentas são opcionais.
 
 ## Para quem é
 
@@ -76,6 +80,95 @@ A ativação e a desativação valem dentro da conversa. A Lira pergunta apenas 
 
 ## Instalação
 
+Escolha uma forma de instalação por ambiente. Se já usa a skill avulsa, guarde suas personalizações e mova a cópia anterior para fora das pastas de descoberta antes de ativar o plugin. Isso evita duas versões respondendo ao mesmo pedido.
+
+Os comandos abaixo são para o terminal. Use Git e uma versão do cliente que inclua o comando `plugin`. Para as ferramentas MCP locais, tenha Node.js 22 ou posterior no PATH. Revise o pacote e as permissões antes de habilitar o servidor. A skill independente pode ser usada sem Node.js.
+
+### Plugin no Codex
+
+Adicione o catálogo mantido neste repositório.
+
+```powershell
+codex plugin marketplace add Ani-s-balbino/skills
+```
+
+Instale a Lira.
+
+```powershell
+codex plugin add lira@ani-skills
+```
+
+Confira se a lista informa `installed, enabled` na entrada `lira@ani-skills`. Abra uma nova conversa.
+
+```powershell
+codex plugin list
+```
+
+Para buscar alterações do catálogo, execute o comando seguinte. Confira a versão instalada em seguida. Se o cliente mantiver a versão anterior, use a opção de atualização disponível no cliente ou reinstale o plugin após preservar suas personalizações.
+
+```powershell
+codex plugin marketplace upgrade ani-skills
+```
+
+Para remover apenas o plugin, execute este comando.
+
+```powershell
+codex plugin remove lira@ani-skills
+```
+
+### Plugin no Claude Code
+
+Adicione o catálogo e aguarde a confirmação de cada etapa.
+
+```powershell
+claude plugin marketplace add Ani-s-balbino/skills
+```
+
+```powershell
+claude plugin install lira@ani-skills
+```
+
+Confira a versão e o estado habilitado na lista. Reinicie a sessão. A skill principal também pode ser chamada por `/lira:lira` em clientes que expõem esse comando.
+
+```powershell
+claude plugin list
+```
+
+Para atualizar, consulte o catálogo e depois atualize o plugin.
+
+```powershell
+claude plugin marketplace update ani-skills
+```
+
+```powershell
+claude plugin update lira@ani-skills
+```
+
+Para remover o plugin, use o comando a seguir.
+
+```powershell
+claude plugin uninstall lira@ani-skills
+```
+
+### O que vem com o plugin
+
+Peça a tarefa com suas palavras. A seleção automática depende do cliente e das configurações da sessão.
+
+- `lira` identifica o objetivo e consulta os módulos relevantes.
+- `lira-auditoria` organiza barreiras por tarefa, impacto e evidência.
+- `lira-qa` prepara testes e identifica lacunas de reprodução.
+- `lira-relatorio` organiza os resultados em HTML navegável.
+- `lira-conteudo` revisa linguagem, documentos e alternativas para mídia.
+
+No Claude Code, os perfis `lira-inspecao` e `lira-reteste` trabalham em leitura. São úteis quando você quer uma segunda avaliação sem apresentar a conclusão da primeira. Nos clientes que não carregam esses perfis, a revisão pode ser sequencial. Uma revisão da mesma conversa não tem a mesma independência.
+
+Para experimentar o MCP, peça “Use lira_revisar_qa para encontrar lacunas neste caso. Depois gere o HTML com lira_relatorio_html”. Use o [exemplo de dados e as instruções do servidor local](https://github.com/Ani-s-balbino/skills/tree/main/plugins/lira). Confira o histórico de ferramentas para saber se houve execução. As ferramentas revisam dados fornecidos. Elas não controlam o navegador. Permissões, delegação e memória dependem da plataforma.
+
+### Outros agentes
+
+Para clientes compatíveis com [Agent Plugins 1.0](https://agent-plugins.org/specification), a raiz do pacote é `plugins/lira/`, com `plugin.json`, `mcp.json` e `skills/`. Importe essa pasta pelo procedimento do cliente. Se houver suporte apenas a [Agent Skills](https://agentskills.io/specification), use a instalação independente abaixo. Os formatos de catálogo e de subagentes variam. Consulte as referências do [Codex](https://developers.openai.com/codex/plugins/build) e do [Claude Code](https://code.claude.com/docs/en/plugins-reference).
+
+
 ### Skill independente no Codex ou Claude Code
 
 Com Git e PowerShell, escolha um diretório livre para baixar o projeto. Se já tiver uma cópia, confira a versão e preserve personalizações antes de atualizar.
@@ -117,6 +210,8 @@ A biblioteca prioriza normas e especificações oficiais, documentação de fabr
 A série de referências 2.0 foi verificada em 05/12/2026 e as referências internacionais incorporadas na 2.2.0 em 19/12/2026. Antes de usar informações sensíveis a versão ou data, confira a fonte primária. Ao mudar o comportamento esperado, atualize `reports/changelog.md` e os cenários de `evals/`.
 
 ## Avaliação e limites
+
+As versões 2.3.0 e 3.0.0 têm verificações de estrutura e roteiros de avaliação separados. Consulte [método, ambiente e resultados](https://github.com/Ani-s-balbino/skills/blob/main/docs/verificacao.md) e os [casos de integração](evals/plugin.md). Ainda falta uma avaliação completa das respostas nos 22 cenários.
 
 Na comparação com a versão original, a 2.0.0 passou em 85 de 87 critérios, contra 78. Os limites do experimento estão em `reports/resultados-avaliacao.md`. As versões 2.1.0 e 2.2.0 não foram reavaliadas com os 17 cenários. Nenhuma saída foi testada com leitor de tela real nem com pessoas com deficiência.
 

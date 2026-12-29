@@ -1,0 +1,16 @@
+{
+  "name": "ani-skills",
+  "owner": {
+    "name": "Anicler Santana Balbino"
+  },
+  "plugins": [
+    {
+      "name": "lira",
+      "source": "./plugins/lira",
+      "description": "Acessibilidade, autonomia e QA com roteiros de teste, revisão de evidências e relatórios HTML."
+    }
+  ],
+  "metadata": {
+    "description": "Acessibilidade, autonomia e QA em português brasileiro."
+  }
+}

@@ -1,0 +1,43 @@
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins/lira"
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+class Plugin(unittest.TestCase):
+    def test_marketplaces(self):
+        for name in [".agents/plugins", ".claude-plugin"]:
+            market = load(ROOT / name / "marketplace.json")
+            self.assertEqual(market["name"], "ani-skills")
+            source = next(p for p in market["plugins"] if p["name"] == "lira")["source"]
+            self.assertEqual(ROOT / (source if isinstance(source, str) else source["path"]), PLUGIN)
+
+    def test_manifests(self):
+        for name in ["", ".claude-plugin", ".codex-plugin"]:
+            manifest = load(PLUGIN / name / "plugin.json")
+            self.assertEqual(manifest["name"], "lira")
+            self.assertEqual(manifest["version"], "3.0.0")
+        for name, prefix in [("mcp.json", "${PLUGIN_ROOT}/"), (".mcp.json", "${CLAUDE_PLUGIN_ROOT}/")]:
+            config = load(PLUGIN / name)["mcpServers"]["lira"]
+            self.assertEqual(config["command"], "node")
+            self.assertEqual(config["args"], [prefix + "scripts/lira-mcp.mjs"])
+            self.assertTrue((PLUGIN / "scripts/lira-mcp.mjs").is_file())
+
+    def test_profiles(self):
+        skills = list((PLUGIN / "skills").glob("*/SKILL.md"))
+        agents = list((PLUGIN / "agents").glob("*.md"))
+        self.assertEqual((len(skills), len(agents)), (5, 2))
+        main = (PLUGIN / "skills/lira/SKILL.md").read_text(encoding="utf-8")
+        for file in skills + agents:
+            name = file.parent.name if file in skills else file.stem
+            self.assertIn("name: " + name + "\n", file.read_text(encoding="utf-8"))
+            self.assertIn(name, main)
+            if file in agents:
+                self.assertIn("tools: Read, Grep, Glob", file.read_text(encoding="utf-8"))
+
+if __name__ == "__main__":
+    unittest.main()

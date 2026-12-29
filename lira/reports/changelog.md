@@ -1,5 +1,11 @@
 # Changelog da Lira
 
+## 3.0.0 (29/12/2026)
+
+- Distribuição por catálogo no Codex e Claude Code, com manifesto portátil e instalação independente preservada.
+- Quatro skills especializadas, dois perfis de subagente e servidor MCP local para revisão de casos e geração de HTML.
+- Guia interativo, cenários de integração e testes de pacote, protocolo e interface. A revisão geral das referências normativas continua datada de 19/12/2026.
+
 ## 2.3.0 (29/12/2026)
 
 - Extração de 12 módulos de consulta sob demanda, preservando a seção 16.7 e a biblioteca anterior.

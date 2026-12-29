@@ -1,0 +1,20 @@
+{
+  "name": "ani-skills",
+  "interface": {
+    "displayName": "Skills de Ani-s-balbino"
+  },
+  "plugins": [
+    {
+      "name": "lira",
+      "source": {
+        "source": "local",
+        "path": "./plugins/lira"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

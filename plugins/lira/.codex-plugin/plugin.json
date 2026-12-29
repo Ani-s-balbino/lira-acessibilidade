@@ -1,0 +1,21 @@
+{
+  "name": "lira",
+  "version": "3.0.0",
+  "description": "Acessibilidade, autonomia e QA com roteiros de teste, revisão de evidências e relatórios HTML.",
+  "author": {
+    "name": "Anicler Santana Balbino"
+  },
+  "repository": "https://github.com/Ani-s-balbino/skills",
+  "license": "GPL-3.0-only",
+  "homepage": "https://github.com/Ani-s-balbino/skills/tree/main/lira",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Lira",
+    "shortDescription": "Acessibilidade, autonomia e qualidade inclusiva",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Lira, revise a navegação por teclado deste formulário."
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Da ideia ao teste de uma tela com a Lira</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#fcfaf5; color:#202d34; font:1.125rem/1.65 system-ui,sans-serif; overflow-wrap:anywhere }
+main,header,footer { max-width:44rem; margin:auto; padding-inline:clamp(1rem,4vw,2rem) }
+header { padding-top:2rem }
+h1,h2,h3 { font-family: Georgia,serif; text-wrap:balance; line-height:1.15; color:#153c39 }
+h1 { font-size:clamp(2.2rem,7vw,3.6rem); margin:.5em 0 }
+h2 { font-size:2rem; margin:1.6em 0 .6em; padding-top:.9em; border-top:1px solid #718884 }
+h3 { font-size:1.45rem; margin:1.4em 0 .6em }
+header p:first-child { font-size:1rem; font-weight:700; color:#80411d }
+header p:last-child { font:1.35rem/1.5 Georgia,serif }
+a { color:#075663; text-underline-offset:.22em }
+a:hover { text-decoration-thickness:.15em }
+:focus-visible, input:focus { outline:3px solid #843707; outline-offset:4px }
+li+li { margin-top:.55em }
+ol,ul { padding-inline-start:1.4em }
+blockquote { margin:1em 0; padding:.2em 0 .2em 1em; border-inline-start:.24em solid #985130; font:1.24rem/1.55 Georgia,serif }
+form { margin:1.5rem 0; padding:1.25rem; background:#e3efeb }
+input,button { display:block; max-width:100%; font:inherit; border:2px solid #183f3b; padding:.5rem .7rem; border-radius:.25rem }
+label { font-weight:bold }
+input { margin-block:.65rem; width:100%; color:#172b29; background:white }
+button { margin-top:1rem; color:white; background:#153c39; cursor:pointer; transition:background-color .12s linear }
+button:hover { background:#235e55 }
+[aria-invalid=true] { border-color:#922419 }
+[aria-invalid="true"] + #resultado { color:#831d14; font-weight:600 }
+#resultado { font-weight:600; margin-bottom:0 }
+#resultado:empty { margin:0 }
+footer { padding-block:1.5rem 3rem }
+@media (prefers-reduced-motion:reduce) { button { transition:none } }
+@media print { body { color:black; background:white } h2,h3 { break-after:avoid } form { break-inside:avoid } }
+</style>
+</head>
+<body>
+<header id="inicio">
+<p>Lira · Guia de trabalho</p>
+<h1>Da ideia ao teste de uma tela com a Lira</h1>
+<p>“O cadastro deve ter uma mensagem de erro acessível.” Quem lê esse requisito sabe o que precisa acontecer com o foco? E se a pessoa já tiver preenchido metade do formulário?</p>
+</header>
+<main>
+<nav aria-label="Neste guia">
+<ol>
+<li><a href="#experimento">Experimentar um cadastro fictício</a></li>
+<li><a href="#especificacao">Escrever uma especificação que dá para testar</a></li>
+<li><a href="#ferramentas">Escolher as ferramentas para cada dúvida</a></li>
+<li><a href="#agentes">Dividir o trabalho e conferir as evidências</a></li>
+<li><a href="#skill">Criar uma skill com as suas palavras</a></li>
+</ol>
+</nav>
+<section id="experimento">
+<h2>O que acontece quando o e-mail está errado?</h2>
+<p>Para acompanhar o exemplo, abra este arquivo HTML em um navegador com JavaScript habilitado. Se estiver lendo o código no GitHub, baixe o arquivo e abra a cópia local. O exemplo funciona sem conexão.</p>
+<p>Use apenas dados fictícios. A simulação acontece nesta página. O formulário não envia nem grava o que você digitar.</p>
+<form aria-label="Simulação de cadastro" novalidate autocomplete="off">
+<label for="email">E-mail</label>
+<p id="ajuda">Campo obrigatório. Use o exemplo pessoa@example.org.</p>
+<input id="email" type="email" required aria-describedby="ajuda" autocomplete="off" spellcheck="false">
+<p id="resultado" role="status"></p>
+<button type="submit" disabled>Simular cadastro</button>
+<noscript><p>JavaScript está desativado. A simulação interativa está indisponível. Os resultados esperados estão descritos a seguir.</p></noscript>
+</form>
+<h3 id="roteiro">Roteiro de teste</h3>
+<p><a href="#email">Ir ao campo E-mail</a></p>
+<ol>
+<li>Use o link acima para levar o foco ao campo “E-mail”. Deixe-o vazio. Pressione Tab até “Simular cadastro” e Enter. O foco deve voltar ao campo. Com leitor de tela, confira se é possível identificar o nome, o estado inválido e a orientação para preencher o campo.</li>
+<li>Digite <code>pessoa</code> e tente de novo. A mensagem agora deve explicar o formato. O texto digitado deve continuar disponível para correção.</li>
+<li>Complete o endereço com <code>@example.org</code>. Use Tab e Enter no botão. O foco deve continuar nele e a página deve informar “Simulação concluída. Nenhum cadastro foi criado.” Confira se o leitor anuncia a mudança sem exigir que você procure a mensagem.</li>
+</ol>
+<p>Esses são resultados esperados. O anúncio pode variar conforme o leitor, o navegador e as configurações. Se a mensagem aparecer na tela e você só a encontrar ao navegar de volta, registre essa diferença.</p>
+</section>
+<section id="especificacao">
+<h2>Um acordo que cabe no próprio HTML</h2>
+<p>Um desenho estático pode mostrar a mensagem perto do campo. Em HTML, dá para conferir se o campo e a mensagem estão relacionados, pressionar Enter e descobrir para onde foi o foco. Quem usa leitor de tela pode participar dessa decisão enquanto ainda é fácil mudar o desenho.</p>
+<p>Uma forma de começar a conversa com a IA seria pedir algo assim.</p>
+<blockquote>Monte um exemplo em HTML que eu possa abrir sem instalar nada. Quero experimentar o cadastro com o teclado, errar o e-mail e corrigir sem redigitar. Descreva o que muda na tela e o que devo conseguir perceber com leitor de tela. Marque as decisões que ainda precisam de revisão.</blockquote>
+<h3 id="cad-01">CAD-01. Corrigir o endereço</h3>
+<p>O formulário ocupa uma coluna. O rótulo e o exemplo vêm antes do campo. O erro aparece em texto logo depois dele. A borda também muda de cor. Em uma largura de 320 pixels CSS, o texto deve quebrar sem esconder o botão nem exigir rolagem horizontal.</p>
+<p>Quando houver erro, associe a explicação ao campo e indique o estado inválido. Ao corrigir o valor, retire a mensagem anterior. Se o foco já estiver no campo ao pressionar Enter, confira também se a pessoa percebe o erro sem precisar sair dele.</p>
+<h3 id="cad-02">CAD-02. Confirmar sem interromper</h3>
+<p>A confirmação aparece após o botão, em uma região de status presente desde a abertura. A única transição proposta é a mudança de cor do botão ao passar o ponteiro, de verde escuro para verde mais claro em 120 milissegundos, com ritmo linear. Ao retirar o ponteiro, a cor volta a partir do tom atual. Com redução de movimento, a troca é imediata.</p>
+<p>Ao levar o exemplo para o produto, vale discutir o que falta. Uma simulação local não mostra como o servidor responde, por exemplo, quando a conexão cai depois de enviar o formulário. Guarde o HTML junto da versão do requisito a que ele se refere.</p>
+</section>
+<section id="ferramentas">
+<h2>Qual dúvida você quer resolver?</h2>
+<p>Para uma revisão pontual, talvez baste conversar com a <a href="https://github.com/Ani-s-balbino/skills/tree/main/lira">Lira</a> sobre o trecho em questão. As outras ferramentas são opcionais. A disponibilidade e a forma de chamar cada uma dependem do agente e da instalação.</p>
+<h3>O que a pessoa precisa conseguir fazer?</h3>
+<p>A Lira ajuda a identificar barreiras e a transformar uma necessidade em critérios como <a href="#cad-01">CAD-01</a>. Se a equipe usa o <a href="https://github.github.com/spec-kit/">GitHub Spec Kit</a>, pode registrar ali o requisito, o plano e as tarefas. Um link para a seção do HTML evita manter duas descrições da mesma interação.</p>
+<h3>O que já dá para avaliar na tela?</h3>
+<p>Com o <a href="https://impeccable.style/">Impeccable</a>, escolha a mesma seção e versão para cada análise. Estes nomes identificam operações do Impeccable e a sintaxe pode variar por agente.</p>
+<ul>
+<li><code>/audit</code> ajuda a procurar problemas técnicos. Neste exemplo, confira se o erro está associado ao campo.</li>
+<li><code>/critique</code> ajuda a discutir escolhas de design. A mensagem explica como corrigir o endereço ou só informa que houve uma falha?</li>
+<li><code>/optimize</code> é útil quando há um gargalo. Se a tela demorar a responder, meça o intervalo entre o envio e o retorno e repita a medição após a mudança. Em uma revisão, peça apenas diagnóstico e propostas.</li>
+</ul>
+<p>Se a IA sugerir trocar o texto de erro, experimente as duas versões com quem usa a tela. Uma preferência de redação pode continuar em discussão mesmo quando o teste técnico passa.</p>
+<h3>Como evitar que o problema volte?</h3>
+<p>O <a href="https://github.com/obra/superpowers">Superpowers</a> oferece práticas de investigação e desenvolvimento guiado por testes. Se o foco passou a ir para o início da página, tente reproduzir a falha com a versão anterior e a atual. Use o plano existente para orientar a correção.</p>
+<p>Com o <a href="https://playwright.dev/docs/intro">Playwright Test</a>, dá para repetir a navegação, verificar o foco e confirmar a relação programática do erro. Este é um trecho para um teste em que a página já está aberta e o campo está vazio.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code class="language-javascript">const email = page.getByLabel('E-mail')
+await email.focus()
+await page.keyboard.press('Tab')
+await page.keyboard.press('Enter')
+await expect(email).toBeFocused()
+await expect(email).toHaveAccessibleDescription(
+  /Preencha o campo/
+)</code></pre>
+<p>O código consulta a descrição acessível. Para saber o que foi anunciado de fato, ainda precisamos ouvir o leitor de tela ou conferir a saída em uma linha braille. O <a href="https://www.w3.org/WAI/tutorials/forms/notifications/">guia da W3C sobre mensagens em formulários</a> apresenta opções de implementação.</p>
+</section>
+<section id="agentes">
+<h2>Como dividir a tarefa sem perder o contexto?</h2>
+<p>Se o agente permitir delegação e você quiser usá-la, compartilhe com cada participante apenas o trecho e os dados fictícios necessários. A mesma divisão funciona para uma pessoa trabalhando por etapas.</p>
+<ol>
+<li id="t1"><strong>T1. Revisão.</strong> Leia <a href="#cad-01">CAD-01</a> e <a href="#cad-02">CAD-02</a>. Reproduza os três passos do <a href="#roteiro">roteiro</a> sem editar arquivos. Diferencie uma barreira observada de uma hipótese.</li>
+<li id="t2"><strong>T2. Implementação.</strong> Com a mudança autorizada, altere apenas o componente de cadastro combinado com a equipe. Preserve os dados digitados, os nomes dos controles e o foco. Informe a versão entregue.</li>
+<li id="t3"><strong>T3. Reteste.</strong> Na versão entregue, repita os <a href="#roteiro">mesmos passos</a>. Registre navegador, sistema, largura, tecnologia assistiva, resultado esperado e resultado observado. Se não houve teste manual, deixe essa parte pendente.</li>
+</ol>
+<p>Uma evidência útil seria “Depois de pressionar Enter no botão, o foco voltou ao campo. Ainda falta verificar o anúncio com NVDA”. Só use essa frase se você observou esse comportamento. Antes de compartilhar capturas, gravações ou relatórios, confira se aparecem nomes, endereços, tokens ou informações da conta.</p>
+</section>
+<section id="skill">
+<h2>Uma skill com as suas palavras</h2>
+<p>Talvez você se lembre perfeitamente do que quer conferir e esqueça o nome do comando. Ou use ditado e precise corrigir a pontuação de uma sequência de instruções toda vez. Guardar esse procedimento em uma skill pessoal pode diminuir a digitação, as consultas ao histórico e o esforço de lembrar a sintaxe.</p>
+<p>Uma skill é um conjunto de instruções que o agente pode consultar. Você escolhe o que faz sentido repetir. A frase “revise este formulário” poderia acionar a seguinte rotina em um agente com seleção automática habilitada.</p>
+<blockquote>Quando eu pedir uma revisão de formulário, use a Lira para conferir os nomes, a ordem de foco e a recuperação de erros. Se houver uma página disponível, verifique o que puder com Playwright. Descreva cada ação e o foco esperado. Separe o que observou do que ainda depende de teste manual. Se eu pedir apenas uma explicação, responda à dúvida sem abrir o navegador.</blockquote>
+<p>Para procurar uma solução existente, o <a href="https://skills.sh/vercel-labs/skills/find-skills">Find Skills da Vercel</a> ajuda a localizar opções. Antes de instalar, vale conferir a autoria, as instruções, os scripts e os acessos solicitados. Um resultado de busca pode servir só de inspiração.</p>
+<p>Para criar ou ajustar a sua, você pode usar o <a href="https://github.com/openai/skills/tree/main/skills/.system/skill-creator">Skill Creator da OpenAI</a> ou o <a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Skill Creator da Anthropic</a>. Peça que o agente descreva quando a skill deve entrar em ação e quando deve ficar de fora.</p>
+<p>Experimente dois pedidos em conversas novas. “Revise o cadastro por teclado” deve iniciar a revisão. “O que é foco?” deve produzir uma explicação. Se o agente confundir as intenções, ajuste a descrição e repita o teste. Esse pequeno ajuste pode ser mais útil que decorar outro comando.</p>
+<p>Você pode guardar uma preferência como “descreva onde o foco ficou” sem registrar por que precisa dela. Se quiser compartilhar a skill, uma cópia só com o procedimento preserva a sua escolha sobre o que outras pessoas vão conhecer.</p>
+</section>
+</main>
+<footer><a href="#inicio">Voltar ao início do guia</a></footer>
+<script>
+const form = document.querySelector('form')
+const email = document.querySelector('#email')
+const result = document.querySelector('#resultado')
+function clearFeedback() {
+  email.removeAttribute('aria-invalid')
+  email.setAttribute('aria-describedby','ajuda')
+  result.textContent = ''
+}
+email.addEventListener('input', clearFeedback)
+form.addEventListener('submit', event => {
+  event.preventDefault()
+  clearFeedback()
+  if (!email.validity.valid) {
+    const message = email.validity.valueMissing
+      ? 'Preencha o campo E-mail.'
+      : 'Confira o formato do e-mail. Inclua o sinal de arroba e o domínio, como em pessoa@example.org.'
+    email.setAttribute('aria-invalid','true')
+    email.setAttribute('aria-describedby','resultado')
+    result.textContent = message
+    if (document.activeElement !== email) email.focus()
+    return
+  }
+  result.textContent = 'Simulação concluída. Nenhum cadastro foi criado.'
+})
+form.querySelector('button').disabled = false
+</script>
+</body>
+</html>

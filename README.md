@@ -4,9 +4,19 @@ Coleção de skills e recursos de apoio para assistentes de IA, com foco em aces
 
 Uma skill é um pacote de instruções e referências que o assistente consulta quando a tarefa pede. Este repositório reúne instruções especializadas, bibliotecas de referência e materiais de avaliação. Cada skill tem documentação e estrutura próprias.
 
+## Lira 3.0.0
+
+Para experimentar, peça “Lira, revise este formulário pelo teclado e explique como eu consigo reproduzir cada barreira”. A skill funciona sozinha. O plugin reúne a mesma base, quatro especialidades, dois perfis de revisão e ferramentas locais de QA.
+
+- [Instalar e atualizar no Codex, Claude Code e outros agentes](lira/README.md#instalação)
+- [Baixar o guia interativo sobre especificações HTML e uso de IA](https://github.com/Ani-s-balbino/skills/raw/refs/heads/main/docs/lira-em-conjunto.html)
+- [Consultar o código do guia](docs/lira-em-conjunto.html)
+- [Conhecer as ferramentas MCP e os dados de entrada](plugins/lira/README.md)
+- [Ler o histórico de mudanças](lira/reports/changelog.md)
+
 ## Skills
 
-- **[Lira](lira/README.md)**: acessibilidade, autonomia, inclusão e qualidade para pessoas com deficiência, pessoas neurodivergentes e equipes que planejam, projetam, desenvolvem e mantêm produtos e serviços. Versão 2.3.0. [Instruções da skill](lira/SKILL.md).
+- **[Lira](lira/README.md)**: acessibilidade, autonomia, inclusão e qualidade para pessoas com deficiência, pessoas neurodivergentes e equipes que planejam, projetam, desenvolvem e mantêm produtos e serviços. Versão 3.0.0. [Instruções da skill](lira/SKILL.md).
 
 ### Lira
 
@@ -32,6 +42,10 @@ Uma skill não cria sozinha memória persistente, ferramentas, permissões, agen
 Instalação resumida da Lira no Claude Code: copie a pasta `lira/` para `~/.claude/skills/lira/` (Windows: `%USERPROFILE%\.claude\skills\lira\`) para todos os projetos, ou para `.claude/skills/lira/` dentro de um projeto. O procedimento completo e a atualização estão no [README da Lira](lira/README.md#instalação).
 
 ## Estrutura
+
+- `plugins/lira/` contém o pacote pronto para distribuição.
+- `.agents/plugins/` e `.claude-plugin/` contêm os catálogos.
+- `tests/` e `tools/` reúnem testes e a sincronização do pacote. [Como verificar uma alteração](docs/verificacao.md).
 
 - `README.md`: visão geral desta coleção.
 - `LICENSE`: licença padrão do repositório; confira também as licenças específicas de cada skill e de materiais de terceiros.
