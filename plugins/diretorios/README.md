@@ -1,8 +1,8 @@
-# Lira Acessibilidade 3.0.0
+# Lira Acessibilidade 3.1.0
 
 A Lira ajuda a investigar barreiras, preparar testes e comunicar resultados. Você pode começar com uma pergunta como “O foco saiu da caixa de diálogo. Como reproduzo isso e o que falta testar com leitor de tela?”.
 
-[Instruções de uso e código-fonte](https://github.com/Ani-s-balbino/skills/tree/main/lira)
+[Instruções de uso e código-fonte](https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/lira)
 
 ## O que há no pacote
 

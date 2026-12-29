@@ -5,7 +5,7 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 source = root / "lira"
-dest = root / "plugins/lira/skills/lira"
+dest = root / "plugins/completa/skills/lira"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check", action="store_true")
 args = parser.parse_args()
@@ -31,8 +31,8 @@ if extra:
 print(f"{len(paths)} arquivos conferidos.")
 
 # Pacote para o diretório da Anthropic: mesmos textos, sem servidor MCP nem scripts.
-plugin = root / "plugins/lira"
-directory = root / "plugins/lira-acessibilidade"
+plugin = root / "plugins/completa"
+directory = root / "plugins/diretorios"
 copies = [plugin / "LICENSE"]
 for folder in ("skills", "agents", "assets"):
     copies.extend(path for path in (plugin / folder).rglob("*") if path.is_file())
@@ -50,3 +50,12 @@ extra = {p.relative_to(directory) for p in directory.rglob("*") if p.is_file()} 
 if extra:
     raise SystemExit(f"Confira arquivos extras no pacote do diretório {extra}")
 print(f"{len(copies)} arquivos conferidos no pacote do diretório.")
+# Recursos de execução compartilhados pelas distribuições locais.
+for folder in ["desktop", "mcp"]:
+    for original in [plugin / "scripts/lira-mcp.mjs", plugin / "LICENSE"]:
+        target = root / folder / original.name
+        data = original.read_bytes().replace(b"\r\n", b"\n")
+        if not args.check:
+            target.write_bytes(data)
+        if not target.exists() or target.read_bytes().replace(b"\r\n", b"\n") != data:
+            raise SystemExit(f"Sincronize {folder}/{target.name}")

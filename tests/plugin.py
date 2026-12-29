@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/lira"
-DIRETORIO = ROOT / "plugins/lira-acessibilidade"
+PLUGIN = ROOT / "plugins/completa"
+DIRETORIO = ROOT / "plugins/diretorios"
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -13,15 +13,15 @@ class Plugin(unittest.TestCase):
     def test_marketplaces(self):
         for name in [".agents/plugins", ".claude-plugin"]:
             market = load(ROOT / name / "marketplace.json")
-            self.assertEqual(market["name"], "ani-skills")
-            source = next(p for p in market["plugins"] if p["name"] == "lira")["source"]
+            self.assertEqual(market["name"], "lira-catalogo")
+            source = next(p for p in market["plugins"] if p["name"] == "lira-acessibilidade")["source"]
             self.assertEqual(ROOT / (source if isinstance(source, str) else source["path"]), PLUGIN)
 
     def test_manifests(self):
         for name in ["", ".claude-plugin", ".codex-plugin"]:
             manifest = load(PLUGIN / name / "plugin.json")
-            self.assertEqual(manifest["name"], "lira")
-            self.assertEqual(manifest["version"], "3.0.0")
+            self.assertEqual(manifest["name"], "lira-acessibilidade")
+            self.assertEqual(manifest["version"], (ROOT / "VERSION").read_text().strip())
         for name, prefix in [("mcp.json", "${PLUGIN_ROOT}/"), (".mcp.json", "${CLAUDE_PLUGIN_ROOT}/")]:
             config = load(PLUGIN / name)["mcpServers"]["lira"]
             self.assertEqual(config["command"], "node")
@@ -43,7 +43,7 @@ class Plugin(unittest.TestCase):
     def test_pacote_do_diretorio(self):
         manifest = load(DIRETORIO / ".claude-plugin/plugin.json")
         self.assertEqual(manifest["name"], "lira-acessibilidade")
-        self.assertEqual(manifest["version"], "3.0.0")
+        self.assertEqual(manifest["version"], (ROOT / "VERSION").read_text().strip())
         for nome in [".mcp.json", "mcp.json", "plugin.json", ".codex-plugin", "scripts"]:
             self.assertFalse((DIRETORIO / nome).exists(), nome)
         self.assertNotIn("mcpServers", manifest)

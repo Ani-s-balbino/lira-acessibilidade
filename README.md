@@ -1,72 +1,31 @@
-# Skills de Ani-s-balbino
+# Lira Acessibilidade
 
-Coleção de skills e recursos de apoio para assistentes de IA, com foco em acessibilidade digital, qualidade, autonomia e produtividade responsável.
+**Versão 3.1.0** · [Baixar a release mais recente](https://github.com/Ani-s-balbino/lira-acessibilidade/releases/latest) · [Manual da Lira](lira/README.md)
 
-Uma skill é um pacote de instruções e referências que o assistente consulta quando a tarefa pede. Este repositório reúne instruções especializadas, bibliotecas de referência e materiais de avaliação. Cada skill tem documentação e estrutura próprias.
+A Lira ajuda a investigar barreiras, preparar testes e comunicar o que foi observado. Você pode começar com uma pergunta como “Uso teclado e o foco desaparece ao fechar o diálogo. Como registro esse problema e confiro a correção?”.
 
-## Lira 3.0.0
+## Qual arquivo baixar?
 
-Para experimentar, peça “Lira, revise este formulário pelo teclado e explique como eu consigo reproduzir cada barreira”. A skill funciona sozinha. O plugin reúne a mesma base, quatro especialidades, dois perfis de revisão e ferramentas locais de QA.
+Na página da release, procure o título **Assets**. Cada nome começa com `lira-acessibilidade`. Os arquivos automáticos **Source code** contêm o repositório inteiro.
 
-- [Instalar e atualizar no Codex, Claude Code e outros agentes](lira/README.md#instalação)
-- [Baixar o guia interativo sobre especificações HTML e uso de IA](https://github.com/Ani-s-balbino/skills/raw/refs/heads/main/docs/lira-em-conjunto.html)
-- [Consultar o código do guia](docs/lira-em-conjunto.html)
-- [Conhecer as ferramentas MCP e os dados de entrada](plugins/lira/README.md)
-- [Ler o histórico de mudanças](lira/reports/changelog.md)
+1. **Completa.** Para trabalhar no Codex ou Claude Code com a skill principal, quatro especialidades e duas ferramentas locais de QA, use o [catálogo e o passo a passo de instalação](lira/README.md#instalação). O ZIP `completa` contém o plugin para importação manual em clientes compatíveis. Node.js 22 ou posterior é necessário para o servidor.
+2. **Diretórios públicos.** O ZIP `anthropic` reúne as skills e dois perfis de subagente. O ZIP `openai` integra as rotinas desses perfis às skills de auditoria e QA. Ambos dispensam servidor local. São pacotes para revisão pelos diretórios. A disponibilidade nesta página não indica aprovação. [Privacidade e suporte desta edição](plugins/diretorios/INFORMACOES.md).
+3. **MCP.** Para quem já usa um cliente MCP e só quer as duas ferramentas locais, o ZIP `mcp` inclui o servidor, o pacote npm e os metadados do registro. O arquivo `.tgz` também pode ser baixado separadamente. [Como configurar o servidor](mcp/README.md).
+4. **Desktop.** Para o Claude Desktop, baixe e abra o arquivo `.mcpb`. O ZIP `desktop` inclui essa mesma extensão e o guia de instalação. [Como instalar a extensão](desktop/README.md).
 
-## Skills
+Escolha uma forma de fornecer o servidor em cada cliente. Ativar o MCP do plugin completo junto com a extensão Desktop ou um segundo servidor avulso pode duplicar ferramentas.
 
-- **[Lira](lira/README.md)**: acessibilidade, autonomia, inclusão e qualidade para pessoas com deficiência, pessoas neurodivergentes e equipes que planejam, projetam, desenvolvem e mantêm produtos e serviços. Versão 3.0.0. [Instruções da skill](lira/SKILL.md).
+## Quem já usava a Lira
 
-### Lira
+A coleção [Ani-s-balbino/skills](https://github.com/Ani-s-balbino/skills) conserva a distribuição anterior. O novo identificador é `lira-acessibilidade@lira-catalogo`. Se tiver `lira@ani-skills`, preserve adaptações e desative a versão antiga no cliente antes de habilitar a nova. Se preferir só a [skill independente](lira/README.md#skill-independente-no-codex-ou-claude-code), copie a pasta `lira/` completa.
 
-**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. A Lira trata acessibilidade como parte do trabalho desde o planejamento até a manutenção: requisitos, design, conteúdo, desenvolvimento, testes e avaliação. Considera diferentes deficiências, neurodivergências, necessidades combinadas e tecnologias assistivas.
+## Trabalhar com a Lira
 
-Seu princípio central é **autonomia sem empobrecimento da informação**: preservar conteúdo e funcionalidades, oferecer alternativas equivalentes e avaliar barreiras com critérios verificáveis.
+- [Guia interativo em HTML para baixar](https://github.com/Ani-s-balbino/lira-acessibilidade/raw/refs/heads/main/docs/lira-em-conjunto.html). Use um cadastro fictício para experimentar teclado, erros e foco. O guia mostra como aproveitar Impeccable, Spec Kit, Superpowers, Playwright Test e skills pessoais.
+- [Ferramentas de QA e exemplo de entrada](plugins/completa/README.md). A Lira identifica campos ausentes e organiza dados em HTML. Quem executa o teste registra as evidências.
+- [Atualizar versões, validar e gerar pacotes](docs/distribuicao.md)
+- [Histórico](lira/reports/changelog.md) · [Testes e limites](docs/verificacao.md) · [Suporte](SUPPORT.md) · [Segurança](SECURITY.md) · [Contribuições](CONTRIBUTING.md)
 
-- Apoia a criação, revisão, auditoria e avaliação de sites, aplicativos, documentos, gráficos e mídia.
-- Consulta padrões e normas como WCAG 2.2, WAI-ARIA, eMAG, ABNT NBR 17225:2025 (conteúdo web) e ABNT NBR 17060:2022 (aplicativos móveis), observando escopo e situação de cada referência.
-- Reúne referências internacionais de componentes, design systems, código, conteúdo, voz e tom, testes e comunidades.
-- Inclui planejamento de QA com Playwright e axe-core, roteiros manuais, memória consentida e cenários de avaliação.
-- Não inventa atalhos, gestos, versões ou resultados de teste: informa fonte, contexto, tecnologia assistiva e limites do que foi verificado.
+A automação não reproduz a experiência de uma pessoa com deficiência. Indique o que foi testado com tecnologia assistiva real e o que continua pendente. Use dados fictícios ao experimentar ou divulgar um caso.
 
-## Como usar este repositório
-
-1. Escolha a skill adequada à tarefa.
-2. Leia o README da pasta da skill e siga a instalação específica da plataforma.
-3. Preserve a estrutura de pastas: o `SKILL.md` pode consultar arquivos de referência por caminhos relativos.
-4. Confira versão, limitações e datas das fontes antes de usar orientações que dependem de normas, programas ou plataformas atuais.
-
-Uma skill não cria sozinha memória persistente, ferramentas, permissões, agentes ou integrações. Isso depende dos recursos da plataforma e deve ser configurado separadamente, com autorização quando necessário.
-
-Instalação resumida da Lira no Claude Code: copie a pasta `lira/` para `~/.claude/skills/lira/` (Windows: `%USERPROFILE%\.claude\skills\lira\`) para todos os projetos, ou para `.claude/skills/lira/` dentro de um projeto. O procedimento completo e a atualização estão no [README da Lira](lira/README.md#instalação).
-
-## Estrutura
-
-- `plugins/lira/` contém o pacote pronto para distribuição.
-- `.agents/plugins/` e `.claude-plugin/` contêm os catálogos.
-- `tests/` e `tools/` reúnem testes e a sincronização do pacote. [Como verificar uma alteração](docs/verificacao.md).
-
-- `README.md`: visão geral desta coleção.
-- `LICENSE`: licença padrão do repositório; confira também as licenças específicas de cada skill e de materiais de terceiros.
-- `AGENTS.md`: orientações para agentes que trabalham neste repositório.
-- `CONTRIBUTING.md`: processo de contribuição.
-- `SECURITY.md`: relato responsável de vulnerabilidades.
-- `SUPPORT.md`: suporte e dúvidas gerais.
-- `CITATION.cff`: metadados para citação acadêmica.
-- `lira/`: skill Lira, com `SKILL.md`, `README.md`, `LICENSE`, `modules/`, `references/`, `reports/` e `evals/`.
-
-Novas skills e módulos entram conforme forem implementados e documentados. Componentes e materiais de terceiros mantêm suas próprias licenças e condições de uso.
-
-## Contribuições
-
-Contribuições são bem-vindas, especialmente correções de documentação, fontes confiáveis, exemplos reproduzíveis, avaliações e melhorias que considerem a participação de pessoas com deficiência. Leia o [guia de contribuição](CONTRIBUTING.md) antes de propor mudanças.
-
-## Outras skills e projetos da autora
-
-- [Videlê](https://github.com/Ani-s-balbino/videle): skill audiovisual para transcrição, audiodescrição, guia de estudo e linha do tempo.
-- [CareerFlow](https://github.com/Ani-s-balbino/careerflow): skills para análise de currículos, ATS e planejamento de carreira.
-
-## Licença
-
-Este repositório utiliza a [GNU General Public License, versão 3](LICENSE) como licença padrão, salvo indicação explícita em contrário em algum componente ou material. Materiais externos mantêm os direitos e licenças de seus autores; consulte as fontes originais antes de reutilizá-los.
+Autoria de Anicler Santana Balbino. [Licença GPL-3.0](LICENSE).

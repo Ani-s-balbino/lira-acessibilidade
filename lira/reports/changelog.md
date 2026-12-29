@@ -1,5 +1,11 @@
 # Changelog da Lira
 
+## 3.1.0 (29/12/2026)
+
+- Lira Acessibilidade em repositório próprio, com catálogo separado da coleção anterior.
+- Distribuição completa, pacotes sem servidor para os diretórios, servidor para npm e MCP Registry e extensão MCPB para Claude Desktop.
+- Versão compartilhada, sincronização, testes de empacotamento e arquivos para download.
+
 ## 3.0.0 (29/12/2026)
 
 - Pacote `plugins/lira-acessibilidade` para o diretório da Anthropic, sem servidor MCP nem scripts, gerado por `tools/sync.py`.

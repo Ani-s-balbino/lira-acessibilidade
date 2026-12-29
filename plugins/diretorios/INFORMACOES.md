@@ -13,14 +13,14 @@ Este arquivo reúne a política de privacidade, o suporte, a documentação e os
 
 ## Suporte
 
-- Abra uma [issue no GitHub](https://github.com/Ani-s-balbino/skills/issues) para dúvida, erro, sugestão ou barreira de acessibilidade. As issues são públicas: não inclua dados pessoais nem credenciais.
+- Abra uma [issue no GitHub](https://github.com/Ani-s-balbino/lira-acessibilidade/issues) para dúvida, erro, sugestão ou barreira de acessibilidade. As issues são públicas: não inclua dados pessoais nem credenciais.
 - Informe a plataforma, a versão do plugin, o sistema operacional e o que você esperava que acontecesse.
-- Para problemas de segurança, siga o [documento de segurança](https://github.com/Ani-s-balbino/skills/blob/main/SECURITY.md).
+- Para problemas de segurança, siga o [documento de segurança](https://github.com/Ani-s-balbino/lira-acessibilidade/blob/main/SECURITY.md).
 - O projeto é mantido por uma pessoa, sem prazo garantido de resposta.
 
 ## Documentação
 
-- [Instruções de uso da Lira](https://github.com/Ani-s-balbino/skills/tree/main/lira)
+- [Instruções de uso da Lira](https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/lira)
 - [Descrição deste pacote](README.md)
 
 ## Termos de uso

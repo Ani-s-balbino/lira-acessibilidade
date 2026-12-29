@@ -1,6 +1,19 @@
 # Como verificar a Lira
 
-## Escopo em 29 de dezembro de 2026
+## Distribuições 3.1.0
+
+Em Windows 11, os testes locais da versão 3.1.0 passaram nos seguintes grupos.
+
+- Oito verificações de estrutura da skill e dos plugins e quatro testes do protocolo MCP.
+- Três verificações dos pacotes, incluindo a inicialização do servidor extraído das edições completa, MCP, npm e Desktop, inventário das ferramentas e integridade dos downloads gerados.
+- Doze testes Playwright em Chromium, Firefox e WebKit para o guia e o relatório gerado.
+- Validação dos manifestos de plugin pelo Claude Code, do manifesto Desktop pelo MCPB e do server.json pelo validador do MCP Registry. O teste da variante OpenAI abrange o formato de entrada Claude. O processamento no portal da OpenAI continua pendente.
+
+Uma cópia isolada recebeu o incremento de 3.1.0 para 3.1.1 e recusou o retorno para 3.1.0. Nenhuma versão de ensaio foi publicada. Para testar os pacotes, rode `python tests/distribuicao.py` após a geração local.
+
+Os testes não abrangem aprovação nos diretórios, instalação gráfica da extensão Desktop, uso de tecnologias assistivas reais nem avaliação integral das respostas das skills.
+
+## Histórico da 3.0.0 em 29 de dezembro de 2026
 
 A verificação local usou Windows 11, Python 3.14.11, Node.js 26.15.1, Playwright Test 1.66.1, Codex CLI 0.180.0 e Claude Code 2.1.356. Os clientes instalaram a versão 3.0.0 pelo catálogo local em perfis isolados. O Codex listou o MCP habilitado. O validador do Claude Code identificou cinco skills, dois perfis de subagente e um servidor. Essa instalação não implica aprovação em um diretório público.
 

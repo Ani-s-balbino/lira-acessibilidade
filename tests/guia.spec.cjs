@@ -74,7 +74,7 @@ for (const width of [320, 1280]) {
 
 test('Relatório gerado pelo MCP com texto literal e navegação de ida e volta', async ({page}) => {
   const { spawnSync } = require('node:child_process');
-  const servidor = resolve(__dirname, '../plugins/lira/scripts/lira-mcp.mjs');
+  const servidor = resolve(__dirname, '../plugins/completa/scripts/lira-mcp.mjs');
   const caso = {titulo:'Foco <img src=x>', passos:'Tab', esperado:'Ação disponível',status:'não executado'};
   const dados = {titulo:'Reteste',ambiente:'Exemplo',limites:'Sem NVDA',casos:[caso]};
   const input = [

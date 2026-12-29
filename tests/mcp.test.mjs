@@ -1,9 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const server = fileURLToPath(new URL('../plugins/lira/scripts/lira-mcp.mjs', import.meta.url));
+const server = fileURLToPath(new URL('../plugins/completa/scripts/lira-mcp.mjs', import.meta.url));
 function run(...requests) {
   const input = requests.map(r => typeof r === 'string' ? r : JSON.stringify(r)).join('\n') + '\n';
   const proc = spawnSync(process.execPath, [server], { input, encoding: 'utf8', timeout: 5000 });
@@ -25,7 +26,7 @@ test('Inicialização, notificação sem resposta, inventário e revisão de lac
   const [start, list, review] = run(init, request(undefined, 'notifications/initialized'),
     request(1, 'tools/list'), call('qa', qa, sample));
   assert.equal(start.result.protocolVersion, '2025-11-25');
-  assert.equal(start.result.serverInfo.version, '3.0.0');
+  assert.equal(start.result.serverInfo.version, readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim());
   assert.deepEqual(list.result.tools.map(t => t.name), [qa, html]);
   assert.equal(review.id, 'qa');
   assert.match(review.result.content[0].text, /evidência.+impacto.+reteste/);

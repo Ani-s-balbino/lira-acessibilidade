@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "lira",
-  "version": "3.0.0",
+  "name": "lira-acessibilidade",
+  "version": "3.1.0",
   "description": "Acessibilidade, autonomia e QA com roteiros de teste, revisão de evidências e relatórios HTML.",
   "author": {
     "name": "Anicler Santana Balbino"
   },
-  "repository": "https://github.com/Ani-s-balbino/skills",
+  "repository": "https://github.com/Ani-s-balbino/lira-acessibilidade",
   "license": "GPL-3.0-only",
-  "homepage": "https://github.com/Ani-s-balbino/skills/tree/main/lira"
+  "homepage": "https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/lira"
 }

@@ -1,14 +1,14 @@
 {
-  "name": "ani-skills",
+  "name": "lira-catalogo",
   "interface": {
-    "displayName": "Skills de Ani-s-balbino"
+    "displayName": "Lira Acessibilidade"
   },
   "plugins": [
     {
-      "name": "lira",
+      "name": "lira-acessibilidade",
       "source": {
         "source": "local",
-        "path": "./plugins/lira"
+        "path": "./plugins/completa"
       },
       "policy": {
         "installation": "AVAILABLE",

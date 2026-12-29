@@ -1,8 +1,8 @@
-# Lira 3.0.0
+# Lira Acessibilidade | Completa 3.1.0
 
 A Lira ajuda a investigar barreiras, preparar testes e comunicar resultados. Você pode começar com uma pergunta como “O foco saiu da caixa de diálogo. Como reproduzo isso e o que falta testar com leitor de tela?”.
 
-[Instalação e instruções de uso](https://github.com/Ani-s-balbino/skills/tree/main/lira) · [Guia prático em HTML para baixar](https://github.com/Ani-s-balbino/skills/raw/refs/heads/main/docs/lira-em-conjunto.html)
+[Instalação e instruções de uso](https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/lira) · [Guia prático em HTML para baixar](https://github.com/Ani-s-balbino/lira-acessibilidade/raw/refs/heads/main/docs/lira-em-conjunto.html)
 
 A pasta contém a skill principal, quatro especialidades, dois perfis de subagente para clientes compatíveis e um servidor MCP opcional. A licença é GPL-3.0-only. A origem dos módulos está na pasta `lira/` do repositório.
 

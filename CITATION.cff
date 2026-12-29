@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Se você usar a Lira em um trabalho, cite-a conforme os metadados abaixo."
-title: "Lira: plugin e skill de acessibilidade, autonomia e qualidade inclusiva"
+title: "Lira Acessibilidade: plugin e skill de acessibilidade, autonomia e qualidade inclusiva"
 type: software
-version: "3.0.0"
+version: "3.1.0"
 date-released: "2026-12-29"
 license: GPL-3.0-only
-repository-code: "https://github.com/Ani-s-balbino/skills"
-url: "https://github.com/Ani-s-balbino/skills/tree/main/lira"
+repository-code: "https://github.com/Ani-s-balbino/lira-acessibilidade"
+url: "https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/lira"
 authors:
   - given-names: "Anicler"
     family-names: "Santana Balbino"

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ani-s-balbino/lira-acessibilidade",
+  "title": "Lira Acessibilidade",
+  "description": "Revisa evidências de testes de acessibilidade e gera relatórios HTML locais.",
+  "version": "3.1.0",
+  "repository": {
+    "url": "https://github.com/Ani-s-balbino/lira-acessibilidade",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "lira-acessibilidade",
+      "version": "3.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

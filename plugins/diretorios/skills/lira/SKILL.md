@@ -14,7 +14,7 @@ description: >
 
 # LIRA — Leitura, Integração, Resposta e Acessibilidade
 
-**Versão:** 3.0.0
+**Versão:** 3.1.0
 **Última revisão geral de fontes:** 19/12/2026
 **Idioma padrão:** português brasileiro
 **Natureza:** skill principal, consultora e roteadora de módulos especializados.

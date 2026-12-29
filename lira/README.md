@@ -1,6 +1,6 @@
-# Lira: acessibilidade, autonomia e qualidade inclusiva
+# Lira Acessibilidade
 
-**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 3.0.0 (29/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
+**LIRA** significa **Leitura, Integração, Resposta e Acessibilidade**. Versão 3.1.0 (29/12/2026). O histórico técnico está em [reports/changelog.md](reports/changelog.md).
 
 A Lira pode ser instalada como plugin no Codex e no Claude Code ou como skill independente. Ela apoia pessoas com deficiência, pessoas neurodivergentes e quem planeja, projeta, escreve, desenvolve, testa ou mantém produtos, serviços, conteúdos e ambientes. Também busca dar continuidade ao trabalho sem exigir que a pessoa repita preferências e decisões a cada conversa.
 
@@ -8,7 +8,7 @@ Seu princípio central é **autonomia sem empobrecimento da informação**. A Li
 
 Para começar, experimente pedir “Lira, avalie se eu consigo corrigir um e-mail inválido usando o teclado. Mostre o que foi verificado e o que preciso conferir com um leitor de tela”.
 
-[Ir à instalação](#instalação) · [Baixar o guia HTML com o cadastro fictício](https://github.com/Ani-s-balbino/skills/raw/refs/heads/main/docs/lira-em-conjunto.html)
+[Ir à instalação](#instalação) · [Baixar o guia HTML com o cadastro fictício](https://github.com/Ani-s-balbino/lira-acessibilidade/raw/refs/heads/main/docs/lira-em-conjunto.html)
 
 O guia funciona localmente no navegador. Ele mostra como transformar uma ideia em uma tela que você pode testar e como trabalhar com Impeccable, Spec Kit, Superpowers, Playwright Test, Skill Creator e Find Skills. As ferramentas são opcionais.
 
@@ -89,16 +89,16 @@ Os comandos abaixo são para o terminal. Use Git e uma versão do cliente que in
 Adicione o catálogo mantido neste repositório.
 
 ```powershell
-codex plugin marketplace add Ani-s-balbino/skills
+codex plugin marketplace add Ani-s-balbino/lira-acessibilidade
 ```
 
 Instale a Lira.
 
 ```powershell
-codex plugin add lira@ani-skills
+codex plugin add lira-acessibilidade@lira-catalogo
 ```
 
-Confira se a lista informa `installed, enabled` na entrada `lira@ani-skills`. Abra uma nova conversa.
+Confira se a lista informa `installed, enabled` na entrada `lira-acessibilidade@lira-catalogo`. Abra uma nova conversa.
 
 ```powershell
 codex plugin list
@@ -107,13 +107,13 @@ codex plugin list
 Para buscar alterações do catálogo, execute o comando seguinte. Confira a versão instalada em seguida. Se o cliente mantiver a versão anterior, use a opção de atualização disponível no cliente ou reinstale o plugin após preservar suas personalizações.
 
 ```powershell
-codex plugin marketplace upgrade ani-skills
+codex plugin marketplace upgrade lira-catalogo
 ```
 
 Para remover apenas o plugin, execute este comando.
 
 ```powershell
-codex plugin remove lira@ani-skills
+codex plugin remove lira-acessibilidade@lira-catalogo
 ```
 
 ### Plugin no Claude Code
@@ -121,14 +121,14 @@ codex plugin remove lira@ani-skills
 Adicione o catálogo e aguarde a confirmação de cada etapa.
 
 ```powershell
-claude plugin marketplace add Ani-s-balbino/skills
+claude plugin marketplace add Ani-s-balbino/lira-acessibilidade
 ```
 
 ```powershell
-claude plugin install lira@ani-skills
+claude plugin install lira-acessibilidade@lira-catalogo
 ```
 
-Confira a versão e o estado habilitado na lista. Reinicie a sessão. A skill principal também pode ser chamada por `/lira:lira` em clientes que expõem esse comando.
+Confira a versão e o estado habilitado na lista. Reinicie a sessão. A skill principal também pode ser chamada por `/lira-acessibilidade:lira` em clientes que expõem esse comando.
 
 ```powershell
 claude plugin list
@@ -137,17 +137,17 @@ claude plugin list
 Para atualizar, consulte o catálogo e depois atualize o plugin.
 
 ```powershell
-claude plugin marketplace update ani-skills
+claude plugin marketplace update lira-catalogo
 ```
 
 ```powershell
-claude plugin update lira@ani-skills
+claude plugin update lira-acessibilidade@lira-catalogo
 ```
 
 Para remover o plugin, use o comando a seguir.
 
 ```powershell
-claude plugin uninstall lira@ani-skills
+claude plugin uninstall lira-acessibilidade@lira-catalogo
 ```
 
 ### O que vem com o plugin
@@ -162,11 +162,11 @@ Peça a tarefa com suas palavras. A seleção automática depende do cliente e d
 
 No Claude Code, os perfis `lira-inspecao` e `lira-reteste` trabalham em leitura. São úteis quando você quer uma segunda avaliação sem apresentar a conclusão da primeira. Nos clientes que não carregam esses perfis, a revisão pode ser sequencial. Uma revisão da mesma conversa não tem a mesma independência.
 
-Para experimentar o MCP, peça “Use lira_revisar_qa para encontrar lacunas neste caso. Depois gere o HTML com lira_relatorio_html”. Use o [exemplo de dados e as instruções do servidor local](https://github.com/Ani-s-balbino/skills/tree/main/plugins/lira). Confira o histórico de ferramentas para saber se houve execução. As ferramentas revisam dados fornecidos. Elas não controlam o navegador. Permissões, delegação e memória dependem da plataforma.
+Para experimentar o MCP, peça “Use lira_revisar_qa para encontrar lacunas neste caso. Depois gere o HTML com lira_relatorio_html”. Use o [exemplo de dados e as instruções do servidor local](https://github.com/Ani-s-balbino/lira-acessibilidade/tree/main/plugins/completa). Confira o histórico de ferramentas para saber se houve execução. As ferramentas revisam dados fornecidos. Elas não controlam o navegador. Permissões, delegação e memória dependem da plataforma.
 
 ### Outros agentes
 
-Para clientes compatíveis com [Agent Plugins 1.0](https://agent-plugins.org/specification), a raiz do pacote é `plugins/lira/`, com `plugin.json`, `mcp.json` e `skills/`. Importe essa pasta pelo procedimento do cliente. Se houver suporte apenas a [Agent Skills](https://agentskills.io/specification), use a instalação independente abaixo. Os formatos de catálogo e de subagentes variam. Consulte as referências do [Codex](https://developers.openai.com/codex/plugins/build) e do [Claude Code](https://code.claude.com/docs/en/plugins-reference).
+Para clientes compatíveis com [Agent Plugins 1.0](https://agent-plugins.org/specification), a raiz do pacote é `plugins/completa/`, com `plugin.json`, `mcp.json` e `skills/`. Importe essa pasta pelo procedimento do cliente. Se houver suporte apenas a [Agent Skills](https://agentskills.io/specification), use a instalação independente abaixo. Os formatos de catálogo e de subagentes variam. Consulte as referências do [Codex](https://developers.openai.com/codex/plugins/build) e do [Claude Code](https://code.claude.com/docs/en/plugins-reference).
 
 
 ### Skill independente no Codex ou Claude Code
@@ -174,7 +174,7 @@ Para clientes compatíveis com [Agent Plugins 1.0](https://agent-plugins.org/spe
 Com Git e PowerShell, escolha um diretório livre para baixar o projeto. Se já tiver uma cópia, confira a versão e preserve personalizações antes de atualizar.
 
 ```powershell
-git clone https://github.com/Ani-s-balbino/skills.git
+git clone https://github.com/Ani-s-balbino/lira-acessibilidade.git
 ```
 
 Para Codex, defina o destino pessoal.
@@ -194,10 +194,10 @@ Confira se a Lira já existe, inclusive em `~/.codex/skills/lira`. Para uma inst
 ```powershell
 if (Test-Path $destino) { throw 'Já existe uma Lira nesse destino.' }
 New-Item -ItemType Directory -Force (Split-Path $destino) | Out-Null
-Copy-Item -LiteralPath ./skills/lira -Destination $destino -Recurse
+Copy-Item -LiteralPath ./lira-acessibilidade/lira -Destination $destino -Recurse
 ```
 
-Sem Git, [baixe o arquivo ZIP](https://github.com/Ani-s-balbino/skills/archive/refs/heads/main.zip), extraia e copie a pasta interna `lira` para o destino escolhido. Em outros agentes com suporte a Agent Skills, preserve a estrutura de pastas e siga o procedimento do agente.
+Sem Git, [baixe o arquivo ZIP](https://github.com/Ani-s-balbino/lira-acessibilidade/archive/refs/heads/main.zip), extraia e copie a pasta interna `lira` para o destino escolhido. Em outros agentes com suporte a Agent Skills, preserve a estrutura de pastas e siga o procedimento do agente.
 
 ### Como verificar
 
@@ -211,7 +211,7 @@ A série de referências 2.0 foi verificada em 05/12/2026 e as referências inte
 
 ## Avaliação e limites
 
-As versões 2.3.0 e 3.0.0 têm verificações de estrutura e roteiros de avaliação separados. Consulte [método, ambiente e resultados](https://github.com/Ani-s-balbino/skills/blob/main/docs/verificacao.md) e os [casos de integração](evals/plugin.md). Ainda falta uma avaliação completa das respostas nos 22 cenários.
+As versões 2.3.0 e 3.0.0 têm verificações de estrutura e roteiros de avaliação separados. Consulte [método, ambiente e resultados](https://github.com/Ani-s-balbino/lira-acessibilidade/blob/main/docs/verificacao.md) e os [casos de integração](evals/plugin.md). Ainda falta uma avaliação completa das respostas nos 22 cenários.
 
 Na comparação com a versão original, a 2.0.0 passou em 85 de 87 critérios, contra 78. Os limites do experimento estão em `reports/resultados-avaliacao.md`. As versões 2.1.0 e 2.2.0 não foram reavaliadas com os 17 cenários. Nenhuma saída foi testada com leitor de tela real nem com pessoas com deficiência.
 
@@ -219,7 +219,7 @@ Avaliação automatizada ou leitura de arquivos não substitui testes manuais co
 
 ## Como contribuir
 
-Leia o [guia de contribuição](https://github.com/Ani-s-balbino/skills/blob/main/CONTRIBUTING.md). Explique a barreira que deseja resolver, cite fonte primária com endereço, versão e data de consulta, informe o que foi testado e o que não foi e não envie dados pessoais, diagnósticos, credenciais ou tokens.
+Leia o [guia de contribuição](https://github.com/Ani-s-balbino/lira-acessibilidade/blob/main/CONTRIBUTING.md). Explique a barreira que deseja resolver, cite fonte primária com endereço, versão e data de consulta, informe o que foi testado e o que não foi e não envie dados pessoais, diagnósticos, credenciais ou tokens.
 
 ## Licença
 
@@ -227,7 +227,7 @@ A Lira é distribuída sob a [GNU General Public License v3.0](LICENSE) (GPL-3.0
 
 ## Links
 
-- [Repositório de skills](https://github.com/Ani-s-balbino/skills)
+- [Repositório da Lira Acessibilidade](https://github.com/Ani-s-balbino/lira-acessibilidade)
 - [Instruções da skill](SKILL.md)
 - [Índice de referências](references/README.md)
 - [Histórico](reports/changelog.md)

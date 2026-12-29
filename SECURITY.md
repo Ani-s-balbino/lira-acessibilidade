@@ -1,6 +1,6 @@
 # Segurança
 
-Uma skill é um conjunto de instruções que o assistente de IA segue. Por isso, os riscos deste repositório são diferentes dos de um programa: o problema típico é uma instrução que leve o assistente a vazar dados, executar comandos indevidos, ignorar regras da pessoa ou afirmar algo falso com confiança.
+A edição completa, o servidor MCP e a extensão Desktop executam código local. Confira a origem do pacote e revise as permissões do cliente. Nas skills, verifique também instruções que possam expor dados, induzir comandos indevidos ou apresentar um resultado sem evidências.
 
 ## O que reportar
 

@@ -1,0 +1,25 @@
+{
+  "name": "lira-acessibilidade",
+  "version": "3.1.0",
+  "description": "Revisa evidências de testes de acessibilidade e gera relatórios HTML locais.",
+  "author": "Anicler Santana Balbino",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ani-s-balbino/lira-acessibilidade.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://github.com/Ani-s-balbino/lira-acessibilidade",
+  "bin": {
+    "lira-acessibilidade": "lira-mcp.mjs"
+  },
+  "files": [
+    "lira-mcp.mjs",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "mcpName": "io.github.ani-s-balbino/lira-acessibilidade"
+}
